@@ -24,21 +24,26 @@ The application retrieves weather data from the OpenWeather API and displays the
 ## Installation
 
 Clone the repository.
+
 git clone https://github.com/Zacrius/todays-weather-v1.git
+
 cd weather-app
 
 Install dependencies.
+
 npm install
 
 Create a `.env` file in the project root and add your OpenWeather API key.
 VITE_OPENWEATHER_API_KEY=your_api_key_here
 
 Run the development server.
+
 npm run dev
 
 ## Build
 
 To create a production build.
+
 npm run build
 
 ## Deployment
