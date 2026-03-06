@@ -1,0 +1,17 @@
+export type WeatherResult = {
+  city: string;
+  country: string;
+  main: string;
+  description: string;
+  tempMinC: number;
+  tempMaxC: number;
+  humidity: number;
+  timeIso: string; // when fetched
+};
+
+export type HistoryItem = {
+  id: string;
+  city: string;
+  country: string;
+  searchedAtIso: string;
+};
