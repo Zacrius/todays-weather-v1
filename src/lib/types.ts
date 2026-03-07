@@ -6,7 +6,11 @@ export type WeatherResult = {
   tempMinC: number;
   tempMaxC: number;
   humidity: number;
-  timeIso: string; // when fetched
+  timeIso: string;
+  timezone: number;
+  sunrise: number;
+  sunset: number;
+  current: number;
 };
 
 export type HistoryItem = {

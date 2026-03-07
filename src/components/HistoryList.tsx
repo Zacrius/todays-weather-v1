@@ -1,6 +1,6 @@
 import type { HistoryItem } from "../lib/types";
 import { Search, Trash2 } from "lucide-react";
-import { fmtTime } from "../lib/time";
+import { formatLocalTime } from "../lib/time";
 
 type Props = {
   items: HistoryItem[];
@@ -35,7 +35,7 @@ export default function HistoryList({
               </span>
             </div>
             <div className="text-xs text-slate-700/70 dark:text-white/60">
-              {fmtTime(it.searchedAtIso)}
+              {formatLocalTime(it.searchedAtIso)}
             </div>
           </div>
 

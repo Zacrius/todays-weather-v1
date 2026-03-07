@@ -6,12 +6,18 @@ import { loadHistory, saveHistory } from "../lib/storage";
 import SearchBar from "../components/SearchBar";
 import WeatherCard from "../components/WeatherCard";
 import HistoryList from "../components/HistoryList";
+import { isNight } from "../lib/theme";
 
 function uid() {
   return crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
 }
 
-export default function WeatherPage() {
+type Props = {
+  mode: "light" | "dark" | "auto";
+  setAutoDark: (dark: boolean) => void;
+};
+
+export default function WeatherPage({ mode, setAutoDark }: Props) {
   const [city, setCity] = useState("");
   const [country, setCountry] = useState("");
 
@@ -44,6 +50,11 @@ export default function WeatherPage() {
       );
 
       setWeather(result);
+
+      if (mode === "auto") {
+        const night = isNight(result.current, result.sunrise, result.sunset);
+        setAutoDark(night);
+      }
 
       if (addToHistory) {
         const item: HistoryItem = {

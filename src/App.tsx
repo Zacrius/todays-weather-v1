@@ -2,10 +2,14 @@ import { useState } from "react";
 import WeatherPage from "./pages/WeatherPage";
 import bgLight from "./assets/bg-light.png";
 import bgDark from "./assets/bg-dark.png";
+import { Sun, Moon, SunMoon } from "lucide-react";
+
+type ThemeMode = "light" | "dark" | "auto";
 
 export default function App() {
-  const [dark, setDark] = useState(false);
-
+  const [mode, setMode] = useState<ThemeMode>("light");
+  const [autoDark, setAutoDark] = useState(false);
+  const dark = mode === "dark" || (mode === "auto" && autoDark);
   return (
     <div className={dark ? "dark" : ""}>
       <div
@@ -15,20 +19,40 @@ export default function App() {
         }}
       >
         <div className="flex justify-center pt-6">
-          <button
-            onClick={() => setDark((prev) => !prev)}
-            className="relative w-14 h-8 rounded-full border border-white/40 dark:border-white/20 bg-white/25 dark:bg-white/10 backdrop-blur flex items-center transition"
-            aria-label="Toggle theme"
-          >
-            <span
-              className={`absolute w-6 h-6 rounded-full bg-white shadow-md transition-transform duration-300 ease-in-out ${
-                dark ? "translate-x-7" : "translate-x-1"
+          <div className="flex gap-1 rounded-full bg-white/25 dark:bg-white/10 p-1 backdrop-blur border border-white/40">
+            <button
+              onClick={() => setMode("light")}
+              className={`flex items-center gap-1 px-3 py-1 rounded-full text-sm ${
+                mode === "light" ? "bg-white text-slate-900" : "text-white/80"
               }`}
-            />
-          </button>
+            >
+              <Sun size={16} />
+              Light
+            </button>
+
+            <button
+              onClick={() => setMode("auto")}
+              className={`flex items-center gap-1 px-3 py-1 rounded-full text-sm ${
+                mode === "auto" ? "bg-white text-slate-900" : "text-white/80"
+              }`}
+            >
+              <SunMoon size={16} />
+              Auto
+            </button>
+
+            <button
+              onClick={() => setMode("dark")}
+              className={`flex items-center gap-1 px-3 py-1 rounded-full text-sm ${
+                mode === "dark" ? "bg-white text-slate-900" : "text-white/80"
+              }`}
+            >
+              <Moon size={16} />
+              Dark
+            </button>
+          </div>
         </div>
 
-        <WeatherPage />
+        <WeatherPage mode={mode} setAutoDark={setAutoDark} />
       </div>
     </div>
   );

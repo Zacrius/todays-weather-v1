@@ -1,7 +1,8 @@
 import type { WeatherResult } from "../lib/types";
-import { fmtTime } from "../lib/time";
-import cloudIcon from "../assets/cloud.png";
-import sunIcon from "../assets/sun.png";
+import { formatCityTime } from "../lib/time";
+import cloudIcon from "../assets/weather/cloud.png";
+import { resolveWeatherIcon } from "../lib/weatherIcon";
+import { isNight } from "../lib/theme";
 
 type Props = {
   weather: WeatherResult | null;
@@ -12,7 +13,11 @@ export default function WeatherCard({ weather }: Props) {
   const hi = weather ? Math.round(weather.tempMaxC) : null;
   const lo = weather ? Math.round(weather.tempMinC) : null;
 
-  const iconSrc = weather?.main === "Clear" ? sunIcon : cloudIcon;
+  const night = weather
+    ? isNight(weather.current, weather.sunrise, weather.sunset)
+    : false;
+
+  const iconSrc = weather ? resolveWeatherIcon(weather.main, night) : cloudIcon;
 
   return (
     <div className="relative p-8 mb-6">
@@ -54,7 +59,9 @@ export default function WeatherCard({ weather }: Props) {
             </span>
           </div>
 
-          <div>{weather ? fmtTime(weather.timeIso) : "—"}</div>
+          <div>
+            {weather ? formatCityTime(weather.timeIso, weather.timezone) : "—"}
+          </div>
         </div>
 
         <div className="hidden md:flex md:items-center md:gap-10 mt-4 text-sm text-slate-700/80 dark:text-white/70">
@@ -62,7 +69,9 @@ export default function WeatherCard({ weather }: Props) {
             {weather ? `${weather.city}, ${weather.country}` : "—"}
           </div>
 
-          <div>{weather ? fmtTime(weather.timeIso) : "—"}</div>
+          <div>
+            {weather ? formatCityTime(weather.timeIso, weather.timezone) : "—"}
+          </div>
 
           <div>
             Humidity:{" "}

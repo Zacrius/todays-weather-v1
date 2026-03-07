@@ -33,5 +33,9 @@ export async function fetchTodayWeather(
     tempMaxC: toC(data?.main?.temp_max),
     humidity: data?.main?.humidity ?? 0,
     timeIso: new Date().toISOString(),
+    timezone: data?.timezone ?? 0,
+    sunrise: data?.sys?.sunrise ?? 0,
+    sunset: data?.sys?.sunset ?? 0,
+    current: data?.dt ?? 0,
   };
 }
